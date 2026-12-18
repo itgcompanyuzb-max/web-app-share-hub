@@ -139,22 +139,8 @@ async function handle(request: Request, splat: string): Promise<Response> {
     const token = process.env["TELEGRAM_BOT_TOKEN"];
     if (!token) return err("Telegram bot sozlanmagan", 500);
 
-    const { createHmac } = await import("crypto");
-    const checkTelegram = (raw: string) => {
-      if (!raw) return null;
-      const params = new URLSearchParams(raw);
-      const hash = params.get("hash");
-      if (!hash) return null;
-      params.delete("hash");
-      const dataCheck = [...params.entries()]
-        .map(([k, v]) => `${k}=${v}`)
-        .sort()
-        .join("\n");
-      const secret = createHmac("sha256", "WebAppData").update(token).digest();
-      const computed = createHmac("sha256", secret).update(dataCheck).digest("hex");
-      if (computed !== hash) return null;
-      return params;
-    };
+    const { validateTelegramData } = await import("@/lib/telegram-validation.server");
+    const checkTelegram = (raw: string) => validateTelegramData(raw, token);
 
     const initParams = checkTelegram(String(b.initData ?? ""));
     if (!initParams) return err("Telegram ma'lumoti tasdiqlanmadi", 401);
