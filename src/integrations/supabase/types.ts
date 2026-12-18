@@ -10,7 +10,7 @@ export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: "14.5"
+    PostgrestVersion: "17.1"
   }
   public: {
     Tables: {
@@ -24,6 +24,7 @@ export type Database = {
           sortOrder: number
           title: string | null
         }
+        ComputedFields: never
         Insert: {
           createdAt?: string
           id?: number
@@ -52,6 +53,7 @@ export type Database = {
           productId: number
           quantity: number
         }
+        ComputedFields: never
         Insert: {
           createdAt?: string
           customerId: number
@@ -90,6 +92,7 @@ export type Database = {
           imageUrl: string | null
           name: string
         }
+        ComputedFields: never
         Insert: {
           createdAt?: string
           id?: number
@@ -117,6 +120,7 @@ export type Database = {
           phone: string
           username: string
         }
+        ComputedFields: never
         Insert: {
           createdAt?: string
           id?: number
@@ -156,6 +160,7 @@ export type Database = {
           telegramId: string | null
           telegramUsername: string | null
         }
+        ComputedFields: never
         Insert: {
           avatarUrl?: string | null
           createdAt?: string
@@ -189,6 +194,7 @@ export type Database = {
           id: number
           productId: number
         }
+        ComputedFields: never
         Insert: {
           createdAt?: string
           customerId: number
@@ -229,6 +235,7 @@ export type Database = {
           senderType: string
           text: string
         }
+        ComputedFields: never
         Insert: {
           createdAt?: string
           customerId: number
@@ -265,6 +272,7 @@ export type Database = {
           id: number
           message: string
         }
+        ComputedFields: never
         Insert: {
           createdAt?: string
           id?: number
@@ -287,6 +295,7 @@ export type Database = {
           productName: string
           quantity: number
         }
+        ComputedFields: never
         Insert: {
           id?: number
           orderId: number
@@ -331,6 +340,7 @@ export type Database = {
           status: string
           totalPrice: number
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           courierId?: number | null
@@ -384,19 +394,20 @@ export type Database = {
           createdAt: string
           description: string | null
           id: number
-          images: Json
+          images: NonNullable<Json>
           inStock: boolean
           name: string
           oldPrice: number | null
           price: number
           unit: string
         }
+        ComputedFields: never
         Insert: {
           categoryId?: number | null
           createdAt?: string
           description?: string | null
           id?: number
-          images?: Json
+          images?: NonNullable<Json>
           inStock?: boolean
           name: string
           oldPrice?: number | null
@@ -408,7 +419,7 @@ export type Database = {
           createdAt?: string
           description?: string | null
           id?: number
-          images?: Json
+          images?: NonNullable<Json>
           inStock?: boolean
           name?: string
           oldPrice?: number | null
@@ -433,6 +444,7 @@ export type Database = {
           promoCodeId: number
           usedAt: string
         }
+        ComputedFields: never
         Insert: {
           customerId: number
           id?: number
@@ -482,6 +494,7 @@ export type Database = {
           maxUses: number | null
           usedCount: number
         }
+        ComputedFields: never
         Insert: {
           code: string
           createdAt?: string
@@ -511,6 +524,7 @@ export type Database = {
           updatedAt: string
           value: string
         }
+        ComputedFields: never
         Insert: {
           id?: number
           key: string
